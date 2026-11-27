@@ -4,6 +4,7 @@ import br.dev.backendOng.domain.DTO.UsuarioDTO;
 import br.dev.backendOng.domain.DTO.UsuarioResponseDTO;
 import br.dev.backendOng.domain.model.Usuario;
 import br.dev.backendOng.domain.repository.UsuarioRepository;
+import br.dev.backendOng.domain.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -38,25 +39,11 @@ public class UsuarioController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @Autowired
+    private UsuarioService usuarioService; // Certifica-te de que tens o serviço injetado aqui
+
     @PostMapping
     public ResponseEntity<?> criar(@RequestBody UsuarioDTO dto) {
-        if (usuarioRepository.existsByCpf(dto.getCpf())) {
-            return ResponseEntity.badRequest().body("CPF já cadastrado.");
-        }
-        if (usuarioRepository.existsByEmail(dto.getEmail())) {
-            return ResponseEntity.badRequest().body("E-mail já cadastrado.");
-        }
-
-        Usuario u = new Usuario();
-        u.setNome(dto.getNome());
-        u.setCpf(dto.getCpf());
-        u.setTelefone(dto.getTelefone());
-        u.setAnoNascimento(dto.getAnoNascimento());
-        u.setEmail(dto.getEmail());
-        u.setSenha(passwordEncoder.encode(dto.getSenha()));
-
-        Usuario salvo = usuarioRepository.save(u);
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(UsuarioResponseDTO.fromEntity(salvo));
+        return usuarioService.criarUsuario(dto);
     }
 }
