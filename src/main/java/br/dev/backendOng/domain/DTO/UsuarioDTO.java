@@ -2,11 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package Uniong.uni.dto;
+package br.dev.backendOng.domain.DTO;
 
 /**
  *
- * @author Aluno
+ * @author 3DI-A
  */
 public class UsuarioDTO {
     Long id;
@@ -68,3 +68,5 @@ public class UsuarioDTO {
 public String getSenha() { return senha; }
 public void setSenha(String senha) { this.senha = senha; }
 }
+
+

@@ -3,7 +3,6 @@ package br.dev.backendOng.domain.service;
 import br.dev.backendOng.domain.model.Meta;
 import br.dev.backendOng.domain.repository.MetaRepository;
 import br.dev.backendOng.exception.DomainException;
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -17,11 +16,9 @@ public class MetaService {
     private MetaRepository metaRepository;
     
     public Meta criar (Meta meta) {
-        
-        if (meta.getQuantidade() == null && meta.getQuantidade().compareTo(BigDecimal.ZERO) <= 0) {
-            throw new RuntimeException("Quantidade é obrigatória!");
+        if (meta.getQuantidade() <= 0) {
+            throw new DomainException("Quantidade é obrigatória!");
         }
-        
         return metaRepository.save(meta);
     }
     

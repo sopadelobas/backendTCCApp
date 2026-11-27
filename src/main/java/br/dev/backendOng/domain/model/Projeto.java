@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
-import org.antlr.v4.runtime.misc.NotNull;
+import jakarta.persistence.Column;
 
 @Entity
 @Table(name = "projeto")
@@ -52,7 +52,6 @@ public class Projeto {
     
     @JoinColumn(name = "categoria_id")
     @ManyToOne
-    @NotNull
     private Categoria categoria;
 
     public String getDescricao() {
