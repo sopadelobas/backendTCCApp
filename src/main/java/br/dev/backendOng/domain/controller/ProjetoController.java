@@ -72,7 +72,14 @@ public class ProjetoController {
     }
 
     @PutMapping("{projetoID}")
-     public Projeto atualizar(@RequestBody ProjetoAtualizacaoDTO projetoDTO) {
-        return projetoRepository.save(projetoDTO);
+   public ResponseEntity<Projeto> atualizar(@PathVariable UUID projetoID, @RequestBody ProjetoAtualizacaoDTO projetoDTO) {
+    Optional<Projeto> projetoOpt = projetoService.listarPorId(projetoID);
+    if (projetoOpt.isEmpty()) {
+        return ResponseEntity.notFound().build();
     }
+    Projeto projeto = projetoOpt.get();
+    // Atualiza os campos necessários do projeto com base no projetoDTO
+    Projeto atualizado = projetoRepository.save(projeto);
+    return ResponseEntity.ok(atualizado);
+}
 }

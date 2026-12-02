@@ -34,10 +34,10 @@ public class MetaController {
     }
     
     @DeleteMapping("/{projetoUUID}/{metaUUID}") 
-    public ResponseEntity<Void> excluirMeta(@PathVariable UUID metaUUID) {
-       metaService.excluirMeta(metaUUID);
-       return ResponseEntity.noContent().build();
-    }
+public ResponseEntity<Void> excluirMeta(@PathVariable UUID projetoUUID, @PathVariable UUID metaUUID) {
+   metaService.excluirMeta(metaUUID, projetoUUID);
+   return ResponseEntity.noContent().build();
+}
     
     @GetMapping
     public List<Meta> listarTodos() {

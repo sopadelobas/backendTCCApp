@@ -3,12 +3,11 @@ package br.dev.backendOng.domain.model;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import java.math.BigDecimal;
+import jakarta.persistence.Transient;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -17,36 +16,38 @@ import java.util.UUID;
 public class Meta {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue
     private UUID id;
 
     @Column(name = "quantidade")
-    private BigDecimal quantidade;
+    private double quantidade;
     
-    @Column(name = "porcentagem")
-    private BigDecimal porcentagem;
+    @Column(name = "quantidade_arrecadada")
+    private double quantidadeArrecadada;
     
     @ManyToOne
     @JoinColumn(name = "projeto_id", nullable = false)
     private Projeto projeto;
 
-    public Projeto getProjeto() {
-        return projeto;
-    }
-
-    public void setProjeto(Projeto projeto) {
-        this.projeto = projeto;
-    }
-    
     public Meta() {
     }
 
-    public Meta(UUID id, BigDecimal quantidade, BigDecimal porcentagem) {
+    public Meta(UUID id, double quantidade, double quantidadeArrecadada) {
         this.id = id;
         this.quantidade = quantidade;
-        this.porcentagem = porcentagem;
+        this.quantidadeArrecadada = quantidadeArrecadada;
     }
 
+    // Propriedade calculada dinamicamente (o @Transient avisa o Hibernate para não procurar esta coluna na BD)
+    @Transient
+    public double getPorcentagem() {
+        if (quantidade == 0) {
+            return 0.0;
+        }
+        return (quantidadeArrecadada / quantidade) * 100;
+    }
+
+    // Getters e Setters
     public UUID getId() {
         return id;
     }
@@ -55,20 +56,28 @@ public class Meta {
         this.id = id;
     }
 
-    public BigDecimal getQuantidade() {
+    public double getQuantidade() {
         return quantidade;
     }
 
-    public void setQuantidade(BigDecimal quantidade) {
+    public void setQuantidade(double quantidade) {
         this.quantidade = quantidade;
     }
 
-    public BigDecimal getPorcentagem() {
-        return porcentagem;
+    public double getQuantidadeArrecadada() {
+        return quantidadeArrecadada;
     }
 
-    public void setPorcentagem(BigDecimal porcentagem) {
-        this.porcentagem = porcentagem;
+    public void setQuantidadeArrecadada(double quantidadeArrecadada) {
+        this.quantidadeArrecadada = quantidadeArrecadada;
+    }
+
+    public Projeto getProjeto() {
+        return projeto;
+    }
+
+    public void setProjeto(Projeto projeto) {
+        this.projeto = projeto;
     }
 
     @Override
@@ -92,6 +101,4 @@ public class Meta {
         final Meta other = (Meta) obj;
         return Objects.equals(this.id, other.id);
     }
-    
-    
 }

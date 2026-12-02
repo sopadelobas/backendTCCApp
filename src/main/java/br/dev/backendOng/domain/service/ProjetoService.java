@@ -12,10 +12,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
 
 @Service
 public class ProjetoService {
@@ -27,14 +24,14 @@ public class ProjetoService {
     private CategoriaRepository categoriaRepository;
 
     public Projeto criar(ProjetoCriacaoDTO dto) {
-
-        Categoria categoria = categoriaRepository.findById(dto.getCategoriaId()).orElseThrow(() -> new DomainException("Categoria não encontrada"));
+        Categoria categoria = categoriaRepository.findById(dto.getCategoriaId())
+                .orElseThrow(() -> new DomainException("Categoria não encontrada"));
 
         Projeto projeto = new Projeto();
-
         projeto.setDataAbertura(LocalDate.now());
         projeto.setPrazo(dto.getPrazo());
         projeto.setDoacaoRecebida(dto.getDoacaoRecebida());
+        projeto.setDescricao(dto.getDescricao());
         projeto.setCategoria(categoria);
         
         return projetoRepository.save(projeto);
@@ -42,7 +39,7 @@ public class ProjetoService {
 
     public void excluir(UUID projetoUUID) {
         if (!projetoRepository.existsById(projetoUUID)) {
-            throw new DomainException("A doação não existe");
+            throw new DomainException("O projeto não existe");
         }
         projetoRepository.deleteById(projetoUUID);
     }
@@ -55,24 +52,18 @@ public class ProjetoService {
         return projetoRepository.findById(projetoID);
     }
 
-    public ResponseEntity<Projeto> atualizar(@PathVariable UUID projetoID,
-            @RequestBody ProjetoAtualizacaoDTO dto) {
-        Optional<Projeto> projetoAnt = projetoRepository.findById(projetoID);
+    public Projeto atualizar(UUID projetoID, ProjetoAtualizacaoDTO dto) {
+        Projeto projeto = projetoRepository.findById(projetoID)
+                .orElseThrow(() -> new DomainException("Projeto não encontrado para atualização"));
 
-        if (projetoAnt.isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-
-        Projeto projeto = projetoAnt.get();
         projeto.setPrazo(dto.getPrazo());
         projeto.setDoacaoRecebida(dto.getDoacaoRecebida());
         projeto.setDescricao(dto.getDescricao());
 
-        return ResponseEntity.ok(projetoRepository.save(projeto));
+        return projetoRepository.save(projeto);
     }
 
     public List<Projeto> listarPorCategoria(UUID categoriaId) {
         return projetoRepository.findByCategoria_Id(categoriaId);
     }
-
 }
