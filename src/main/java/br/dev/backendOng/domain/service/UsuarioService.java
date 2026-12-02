@@ -47,7 +47,7 @@ public class UsuarioService {
         u.setNome(dto.getNome());
         u.setCpf(dto.getCpf());
         u.setTelefone(dto.getTelefone());
-        u.setAnoNascimento(dto.getAnoNascimento());
+        u.setDataNascimento(dto.getDataNascimento());
         u.setEmail(dto.getEmail());
         u.setSenha(passwordEncoder.encode(dto.getSenha()));
 
