@@ -72,7 +72,7 @@ public class ProjetoController {
     }
 
     @PutMapping("{projetoID}")
-public ResponseEntity<Projeto> atualizar(@PathVariable UUID projetoID, @RequestBody ProjetoAtualizacaoDTO projetoDTO) {
+   public ResponseEntity<Projeto> atualizar(@PathVariable UUID projetoID, @RequestBody ProjetoAtualizacaoDTO projetoDTO) {
     Optional<Projeto> projetoOpt = projetoService.listarPorId(projetoID);
     if (projetoOpt.isEmpty()) {
         return ResponseEntity.notFound().build();
