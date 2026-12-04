@@ -5,6 +5,7 @@
 package br.dev.backendOng.domain.model;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "usuarios")
@@ -17,14 +18,14 @@ public class Usuario {
     @Column(nullable = false, length = 150)
     private String nome;
 
-    @Column(nullable = false, unique = true, length = 14)
+    @Column(nullable = true, unique = true, length = 14)
     private String cpf;
 
-    @Column(nullable = false, length = 15)
+    @Column(nullable = true, length = 15)
     private String telefone;
 
-    @Column(name = "ano_nascimento", nullable = false)
-    private Integer anoNascimento;
+    @Column(name = "data_nascimento", nullable = true)
+    private LocalDate dataNascimento;
 
     @Column(nullable = false, unique = true)
     private String email;
@@ -44,8 +45,8 @@ public class Usuario {
     public String getTelefone() { return telefone; }
     public void setTelefone(String telefone) { this.telefone = telefone; }
 
-    public Integer getAnoNascimento() { return anoNascimento; }
-    public void setAnoNascimento(Integer anoNascimento) { this.anoNascimento = anoNascimento; }
+    public LocalDate getDataNascimento() { return dataNascimento; }
+    public void setDataNascimento(LocalDate dataNascimento) { this.dataNascimento = dataNascimento; }
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
