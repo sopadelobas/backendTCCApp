@@ -59,4 +59,16 @@ public class UsuarioService {
     public void eliminar(Long id) {
         usuarioRepository.deleteById(id);
     }
+
+    public boolean validarLogin(String email, String senha) {
+        Optional<Usuario> usuarioOpt = usuarioRepository.findByEmail(email);
+        
+        if (usuarioOpt.isPresent()) {
+            Usuario usuario = usuarioOpt.get();
+            // Compara a senha informada com o hash guardado na base de dados
+            return passwordEncoder.matches(senha, usuario.getSenha());
+        }
+        
+        return false;
+    }
 }
